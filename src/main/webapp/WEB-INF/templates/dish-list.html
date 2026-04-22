@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base-layout}">
+<head>
+    <title layout:fragment="title">Thực Đơn Nhà Hàng</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <h2 style="color: #28a745;">Danh Mục Món Ăn Hôm Nay</h2>
+    <p>Chào mừng quý khách! Dưới đây là các món ăn đang phục vụ:</p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>STT</th>
+            <th>Tên món ăn</th>
+            <th>Mức giá (VNĐ)</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="dish, iterStat : ${dishes}">
+            <td th:text="${iterStat.count}">1</td>
+            <td th:text="${dish.name}" style="font-weight: bold;">Tên</td>
+            <td th:text="${#numbers.formatDecimal(dish.price, 0, 'COMMA', 0, 'POINT')}">Giá</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
